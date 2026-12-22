@@ -1,0 +1,1 @@
+workflow_dispatch: null Copy path push:  path branches:1 item path jobs:  path build:  path runs-on: ubuntu-latest path steps:7 items
