@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notebook</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; background: #f4fbf7; color: #123524; }
+    input, textarea { width: 100%; margin: 8px 0; padding: 10px; border-radius: 8px; border: 1px solid #9ec5ae; }
+    button { background: #1e7f4e; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Notebook</h2>
+  <input id="q" placeholder="🔍 শিরোনাম খুঁজুন..." />
+  <input id="title" placeholder="নোটের শিরোনাম" />
+  <textarea id="body" rows="6" placeholder="এখানে লিখুন..."></textarea>
+  <button onclick="saveNote()">সংরক্ষণ</button>
+  <div id="list"></div>
+  <script>
+    const key = 'notebook_notes_v1';
+    const load = () => JSON.parse(localStorage.getItem(key) || '[]');
+    const render = (filter = '') => {
+      const el = document.getElementById('list');
+      el.innerHTML = load()
+        .filter(n => n.title.toLowerCase().includes(filter.toLowerCase()))
+        .map(n => `<div style="margin-top:12px;padding:10px;background:#fff;border-radius:8px;"><strong>${n.title}</strong><p>${n.body}</p></div>`)
+        .join('');
+    };
+    function saveNote() {
+      const title = document.getElementById('title').value.trim();
+      const body = document.getElementById('body').value.trim();
+      if (!title) return;
+      const notes = load();
+      notes.unshift({ title, body, date: new Date().toLocaleDateString('bn-BD') });
+      localStorage.setItem(key, JSON.stringify(notes));
+      render(document.getElementById('q').value);
+    }
+    document.getElementById('q').addEventListener('input', e => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>
